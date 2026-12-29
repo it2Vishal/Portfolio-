@@ -1,12 +1,11 @@
 /* =========================================================
    VISHAL SHARMA PORTFOLIO - script.js
    ---------------------------------------------------------
-   01. Setup & helpers        07. Mobile menu
-   02. Hero letters & typing  08. Copy email & contact form
-   03. Scroll effects         09. Cursor, trail & sparks
-   04. Reveal & count-up      10. Smiley eyes & magnetic buttons
-   05. Filters                11. Active nav highlight
-   06. (see 03)
+   01. Setup & helpers        06. Copy email & contact form
+   02. Hero letters & typing  07. Cursor, trail & sparks
+   03. Scroll effects         08. Smiley eyes & magnetic buttons
+   04. Reveal & count-up      09. Mobile menu
+   05. Filters
    ========================================================= */
 
 'use strict';
@@ -41,7 +40,7 @@ if (heroName && !reduceMotion) {
   });
 }
 
-const roles = ['Frontend developer', 'AI/ML learner', 'Full stack builder', 'Content creator'];
+const roles = ['Frontend developer', 'AI/ML learner', 'Web builder', 'Content creator'];
 const typedEl = $('#typed');
 
 if (typedEl) {
@@ -200,25 +199,7 @@ setupFilter($('#project-filters'), $$('.work'), $('#empty'));
 setupFilter($('#skill-filters'), $$('#skill-list li'));
 
 
-/* 07. Mobile menu
-   ========================================================= */
-const menuBtn = $('#menu-btn');
-const nav = $('#nav');
-
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  document.body.classList.toggle('menu-open', open);
-  menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.textContent = open ? 'Close' : 'Menu';
-  if (open) topbar.classList.remove('hide');
-}
-
-menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-
-/* 08. Copy email & contact form
+/* 06. Copy email & contact form
    ========================================================= */
 const toastEl = $('#toast');
 let toastTimer;
@@ -248,7 +229,7 @@ $('#contact-form').addEventListener('submit', e => {
 });
 
 
-/* 09. Cursor, trail & click sparks (desktop with a mouse only)
+/* 07. Cursor, trail & click sparks
    ========================================================= */
 if (finePointer && !reduceMotion) {
   const root = document.documentElement;
@@ -328,7 +309,7 @@ if (!reduceMotion) {
 }
 
 
-/* 10. Smiley eyes follow the mouse, magnetic buttons
+/* 08. Smiley eyes follow the mouse, magnetic buttons
    ========================================================= */
 if (!reduceMotion && finePointer) {
   const smiley = $('.smiley');
@@ -358,3 +339,21 @@ if (!reduceMotion && finePointer) {
     });
   });
 }
+
+
+/* 09. Mobile menu
+   ========================================================= */
+const menuBtn = $('#menu-btn');
+const nav = $('#nav');
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+  if (open) topbar.classList.remove('hide');
+}
+
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
